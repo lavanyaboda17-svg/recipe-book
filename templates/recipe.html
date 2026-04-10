@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{{ item.name }} - Recipe</title>
+    <title>{{ item.name }} Recipe</title>
 </head>
 <body>
 
-    <a href="/">← Back to List</a>
+    <a href="/">← Back</a>
 
     <h1>{{ item.name }}</h1>
 
-    <p><strong>Quantity:</strong> {{ quantity.name }}</p>
-    <p><strong>How Many People:</strong> {{ quantity.people }}</p>
-    <p><strong>How to Make:</strong></p>
+    <p><b>Quantity:</b> {{ quantity.name }}</p>
+
+    <p><b>People:</b> {{ quantity.people }}</p>
+
+    <p><b>Description:</b></p>
     <p>{{ quantity.description }}</p>
 
 </body>

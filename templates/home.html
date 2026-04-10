@@ -7,51 +7,48 @@
 
     <h1>Recipe App</h1>
 
-    <!-- already exists message -->
     {% if message %}
-        <p style="color:red;"><strong>⚠️ {{ message }}</strong></p>
+        <p style="color:red;"><strong>{{ message }}</strong></p>
     {% endif %}
 
-    <!-- ── ADD FORM ── -->
     <h2>Add Recipe</h2>
+
     <form method="POST" action="/add_recipe">
+        <input type="text" name="name" placeholder="Recipe Name" required><br><br>
 
-        <label>Recipe Name:</label><br>
-        <input type="text" name="name"
-               placeholder="e.g. Maggi" required>
-        <br><br>
+        <input type="text" name="quantity" placeholder="Quantity" required><br><br>
 
-        <label>Quantity (ingredients):</label><br>
-        <input type="text" name="quantity"
-               placeholder="e.g. 1 packet maggi, butter" required>
-        <br><br>
+        <input type="text" name="people" placeholder="People" required><br><br>
 
-        <label>How Many People:</label><br>
-        <input type="text" name="people"
-               placeholder="e.g. 2 people" required>
-        <br><br>
-
-        <label>Description (how to make):</label><br>
-        <textarea name="description" rows="4" cols="40"
-                  placeholder="Write steps here..." required></textarea>
-        <br><br>
+        <textarea name="description" placeholder="Description" required></textarea><br><br>
 
         <button type="submit">Add Recipe</button>
     </form>
 
     <hr>
 
-    <!-- ── RECIPE LIST ── -->
     <h2>All Recipes</h2>
 
     {% for item in items %}
-        <div style="border:1px solid #ccc; padding:10px; margin:8px 0;">
-            {{ loop.index }}. <strong>{{ item.name }}</strong>
-            &nbsp;&nbsp;
-            <a href="/recipe/{{ item.id }}">View Recipe</a>
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+
+            {{ loop.index }}. <b>{{ item.name }}</b>
+
+            <br><br>
+
+            <a href="/recipe/{{ item.id }}">View</a>
+
+            &nbsp; | &nbsp;
+
+            <a href="/delete_recipe/{{ item.id }}"
+               onclick="return confirm('Delete this recipe?')"
+               style="color:red;">
+               Delete
+            </a>
+
         </div>
     {% else %}
-        <p>No recipes added yet.</p>
+        <p>No recipes found.</p>
     {% endfor %}
 
 </body>
